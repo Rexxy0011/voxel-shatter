@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHATTER-01 // Destructible Voxel FPS</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Hit vignette / slow-mo edge tint -->
+      <div id="screen-fx"></div>
+
+      <!-- Minimalist Center Crosshair -->
+      <div id="crosshair" aria-hidden="true">
+        <span class="ch-tick ch-top"></span>
+        <span class="ch-tick ch-right"></span>
+        <span class="ch-tick ch-bottom"></span>
+        <span class="ch-tick ch-left"></span>
+        <span class="ch-dot"></span>
+        <span class="ch-hit ch-hit-tl"></span>
+        <span class="ch-hit ch-hit-tr"></span>
+        <span class="ch-hit ch-hit-bl"></span>
+        <span class="ch-hit ch-hit-br"></span>
+      </div>
+
+      <!-- Edge-pinned HUD -->
+      <div id="hud">
+        <!-- Top-Left Brand + Action Controls -->
+        <header id="top-bar">
+          <div class="brand-chip">
+            <span class="brand-dot"></span>
+            <span class="brand-title">SHATTER-01</span>
+          </div>
+          <div class="btn-group">
+            <button id="btn-play" class="hud-btn primary" type="button">PLAY FPS</button>
+            <button id="btn-demo" class="hud-btn accent" type="button">20s DEMO</button>
+            <button id="btn-slowmo" class="hud-btn" type="button">SLOW-MO (Q)</button>
+            <button id="btn-rebuild" class="hud-btn" type="button">REBUILD (R)</button>
+            <button id="btn-theme" class="hud-btn" type="button">DARK MODE (D)</button>
+            <button id="btn-sound" class="hud-btn" type="button">SOUND: OFF</button>
+            <button id="btn-hide" class="hud-btn" type="button">HIDE HUD (H)</button>
+          </div>
+        </header>
+
+        <!-- Top-Right Compact Telemetry -->
+        <aside id="telemetry" aria-label="Telemetry">
+          <div class="stat-box">
+            <span class="stat-label">FPS</span>
+            <span id="stat-fps" class="stat-value">60</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">ACTIVE DEBRIS</span>
+            <span id="stat-debris" class="stat-value">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">VOXELS SHATTERED</span>
+            <span id="stat-shattered" class="stat-value">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">TIME SCALE</span>
+            <span id="stat-timescale" class="stat-value">1.0x</span>
+          </div>
+        </aside>
+
+        <!-- Bottom-Left Weapon & Mode Strip (edge-pinned, never blocks center) -->
+        <div id="bottom-left">
+          <div class="weapon-pill">
+            <span class="keycap">LMB</span>
+            <span>RAILGUN</span>
+          </div>
+          <div class="weapon-pill">
+            <span class="keycap">RMB / E</span>
+            <span>CONCUSSION ROCKET</span>
+          </div>
+          <div class="weapon-pill">
+            <span class="keycap">WASD</span>
+            <span>MOVE</span>
+          </div>
+          <div class="weapon-pill">
+            <span class="keycap">SPACE</span>
+            <span>JUMP</span>
+          </div>
+          <div class="weapon-pill">
+            <span class="keycap">SHIFT</span>
+            <span>DASH</span>
+          </div>
+          <div class="weapon-pill">
+            <span class="keycap">P</span>
+            <span>20s DEMO</span>
+          </div>
+        </div>
+
+        <!-- Bottom-Right Demo Progress Bar (shown only during 20s Demo) -->
+        <div id="demo-banner" class="hidden">
+          <div class="demo-header">
+            <span class="demo-live-dot"></span>
+            <span id="demo-phase">AUTOPILOT SHOWCASE</span>
+            <span id="demo-timer">00.0 / 20.0s</span>
+          </div>
+          <div class="demo-track">
+            <div id="demo-fill"></div>
+          </div>
+        </div>
+
+        <!-- Bottom-Center Subtle Prompt (not blocking crosshair) -->
+        <div id="prompt-pill">CLICK ARENA TO LOCK MOUSE // PRESS P FOR 20s DEMO</div>
+      </div>
+
+      <!-- Floating Unhide Pill when HUD is hidden -->
+      <button id="btn-unhide-pill" class="hidden" type="button">SHOW HUD (H)</button>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
